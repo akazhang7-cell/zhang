@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>波次分配失败 AI 分析｜图文评审版 PRD</title>
+  <style>
+    :root{--blue:#0e49eb;--blue-soft:#eef3ff;--text:#1f2329;--sub:#646a73;--muted:#8f959e;--line:#e6e9ef;--bg:#f5f7fb;--green:#168a50;--orange:#c66a00;--red:#c93339;--shadow:0 8px 28px rgba(31,35,41,.08)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.65 Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+    a{color:inherit;text-decoration:none}.page{max-width:1500px;margin:auto;padding:0 28px 80px}.hero{margin:24px 0 18px;padding:30px 34px;border-radius:14px;background:linear-gradient(135deg,#173fbb,#6638db);color:#fff;box-shadow:var(--shadow)}.hero small{opacity:.78}.hero h1{margin:6px 0 10px;font-size:30px;line-height:1.3}.hero p{max-width:920px;margin:0;opacity:.9;font-size:15px}.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.meta span{padding:5px 10px;border:1px solid rgba(255,255,255,.28);border-radius:99px;background:rgba(255,255,255,.09)}
+    .nav{position:sticky;z-index:20;top:0;display:flex;gap:6px;margin-bottom:18px;padding:10px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.95);box-shadow:0 4px 14px rgba(31,35,41,.06);backdrop-filter:blur(8px)}.nav a{padding:7px 11px;border-radius:6px;color:var(--sub)}.nav a:hover{color:var(--blue);background:var(--blue-soft)}
+    .summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.summary article{padding:16px;border:1px solid var(--line);border-radius:10px;background:#fff}.summary label{display:block;color:var(--muted);font-size:12px}.summary b{display:block;margin:4px 0;font-size:17px}.summary p{margin:0;color:var(--sub);font-size:13px}
+    .story{display:grid;grid-template-columns:minmax(620px,1.25fr) minmax(390px,.75fr);gap:18px;margin:0 0 20px;padding:18px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow)}.story:target{outline:2px solid #a8bbff}.visual{min-width:0}.visual-head{display:flex;align-items:center;margin-bottom:10px}.step{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:50%;background:var(--blue);color:#fff;font-weight:700}.visual-head b{margin-left:9px;font-size:16px}.live{position:relative;height:430px;overflow:hidden;border:1px solid #d9dde6;border-radius:8px;background:#edf0f5}.live iframe{position:absolute;top:0;left:0;width:1440px;height:900px;border:0;transform:scale(.46);transform-origin:top left}.live:after{position:absolute;right:8px;bottom:7px;padding:3px 7px;border-radius:4px;background:rgba(20,25,35,.68);color:#fff;content:'可交互 Demo';font-size:11px;pointer-events:none}
+    .copy{padding:2px 4px}.copy h2{margin:0 0 5px;font-size:21px}.copy .lead{margin:0 0 14px;color:var(--sub)}.block{margin:13px 0;padding-top:12px;border-top:1px solid var(--line)}.block h3{margin:0 0 6px;font-size:14px}.block p{margin:0;color:var(--sub)}.block ol,.block ul{margin:5px 0 0;padding-left:20px;color:var(--sub)}.block li+li{margin-top:3px}.tag{display:inline-block;margin:0 5px 5px 0;padding:2px 7px;border-radius:4px;background:var(--blue-soft);color:var(--blue);font-size:12px}.tag.green{background:#edf9f2;color:var(--green)}.tag.orange{background:#fff6e8;color:var(--orange)}.tag.red{background:#fff0f0;color:var(--red)}.accept{margin-top:14px;padding:11px 12px;border-left:3px solid var(--green);background:#f3fbf6;color:#3c664f}.accept b{display:block;margin-bottom:3px;color:var(--green)}
+    .logic-visual{min-height:430px;padding:18px;border:1px solid #d9dde6;border-radius:8px;background:linear-gradient(145deg,#f8faff,#eef2fb)}.logic-title{margin-bottom:12px;font-size:16px;font-weight:700}.flow-node{padding:10px 12px;border:1px solid #cad5f4;border-radius:7px;background:#fff;box-shadow:0 3px 9px rgba(51,70,130,.07)}.flow-node b,.flow-node span{display:block}.flow-node span{color:var(--sub);font-size:12px}.flow-node.stop{border-color:#f2c6c8;background:#fff6f6}.flow-node.final{border-color:#bcd9c8;background:#f3fbf6}.flow-arrow{height:25px;text-align:center;color:#7690de;font-size:18px;line-height:25px}.parallel{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.parallel .flow-node{padding:8px}.priority-stack{display:grid;gap:7px}.priority-item{display:grid;grid-template-columns:58px 1fr;align-items:center;padding:8px 10px;border-radius:6px;background:#fff;box-shadow:0 2px 8px rgba(31,35,41,.05)}.priority-item strong{color:var(--blue)}.priority-item:last-child{background:#fff8eb}.formula{margin-top:12px;padding:10px;border-left:3px solid var(--blue);background:#fff;color:var(--sub);font-size:12px}.rules{margin-top:20px;padding:22px;border:1px solid var(--line);border-radius:14px;background:#fff}.rules h2{margin:0 0 14px}.rules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.rule{padding:14px;border-radius:8px;background:#f7f8fa}.rule b{display:block;margin-bottom:5px}.rule p{margin:0;color:var(--sub)}.footer{margin-top:18px;text-align:center;color:var(--muted)}
+    @media(max-width:1100px){.summary,.rules-grid{grid-template-columns:1fr 1fr}.story{grid-template-columns:1fr}.live{height:390px}.live iframe{transform:scale(.42)}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <small>Sprint61 · WMS 出库</small>
+      <h1>波次分配失败 AI 分析｜图文评审版 PRD</h1>
+      <p>面向一线仓库制单员。左侧是与当前 Demo 同源的真实交互画面，右侧只解释该画面的入口位置、操作、系统反馈、边界与验收标准。</p>
+      <div class="meta"><span>两个入口</span><span>直接展示结果</span><span>订单 → SKU 两级结果</span><span>仅给建议</span><span>支持结果反馈</span></div>
+    </header>
+
+    <nav class="nav">
+      <a href="#rules-engine">规则执行链</a><a href="#public-rules">11个原因簇</a><a href="#entry-result">① 波次结果入口</a><a href="#entry-page">② 分配异常入口</a><a href="#result">③ 分析结果</a><a href="#multi-sku">④ 一单多SKU</a><a href="#feedback">⑤ 结果反馈</a><a href="#exception">⑥ 等待与异常</a>
+    </nav>
+
+    <section class="summary">
+      <article><label>使用人</label><b>仓库制单员</b><p>快速判断分配失败原因并找到下一步处理入口。</p></article>
+      <article><label>入口</label><b>2个</b><p>波次分配结果弹窗、分配异常页面。</p></article>
+      <article><label>展示层级</label><b>订单 → SKU</b><p>同一订单多个SKU分别分析，不用订单合计代替。</p></article>
+      <article><label>AI边界</label><b>只分析、只建议</b><p>不自动改库存、订单、任务或分配规则。</p></article>
+    </section>
+
+    <section class="story" id="rules-engine">
+      <div class="visual">
+        <div class="visual-head"><span class="step">R</span><b>Agent规则执行链</b></div>
+        <div class="logic-visual">
+          <div class="logic-title">每个订单SKU独立执行</div>
+          <div class="flow-node"><b>GATE-001 → 002</b><span>权限 → 对象有效；失败则当前SKU短路</span></div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node stop"><b>L0 · PUB-011 → 010 → 009</b><span>系统任务/接口 → 主数据同步 → 单位包装；命中后阻断不可信的库存推断</span></div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node"><b>CALC-001</b><span>数据可计算时，计算SKU未分配缺口</span></div>
+          <div class="flow-arrow">↓</div>
+          <div class="parallel"><div class="flow-node"><b>L1 · PUB-004～008</b><span>库位、规则、归属、属性、占用</span></div><div class="flow-node"><b>L2 · PUB-002～003</b><span>已收货未上架、补货在途/待执行</span></div></div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node final"><b>CALC-002/003 → PUB-001 → CALC-004</b><span>去重组合 → 最后判断真实可分配库存不足 → 按SKU、SO和批次汇总</span></div>
+        </div>
+      </div>
+      <div class="copy">
+        <span class="tag red">研发实现核心</span><span class="tag">确定性规则</span>
+        <h2>先门禁，再并行判断，最后分摊数量</h2>
+        <p class="lead">原因名称、典型判断证据、建议动作和责任角色，以用户确认的11个原因簇为唯一基线。模型只能组织语言，不能新增原因或改写责任角色。</p>
+        <div class="block"><h3>执行依赖</h3><p>L0系统与数据阻断 ＞ L1库存不可分配 ＞ L2作业处理中 ＞ L3真实可分配库存不足。页面展示顺序不等于执行顺序。</p></div>
+        <div class="block"><h3>短路与继续</h3><ul><li>某SKU门禁失败：该SKU停止执行公共规则。</li><li>同批其他SKU门禁通过：继续分析，任务标记为部分完成。</li><li>查询失败不能当成数量0，也不能继续判定真实可分配库存不足。</li></ul></div>
+        <div class="block"><h3>阻断与并行</h3><p>L0原因使命中数据不可信时停止库存推断；L1五条规则并行判断，L2两条规则并行判断，允许同一SKU存在多个原因。</p></div>
+        <div class="block"><h3>数量守恒</h3><p>同一物理库存只能计算一次。所有原因的有效解释量加真实可分配库存不足量不得超过该SKU未分配缺口。</p></div>
+        <div class="accept"><b>验收要点</b>10件缺口中4件待上架、3件补货在途时，必须输出PUB-002影响4件、PUB-003影响3件和PUB-001剩余不足3件。</div>
+      </div>
+    </section>
+
+    <section class="story" id="public-rules">
+      <div class="visual">
+        <div class="visual-head"><span class="step">P</span><b>11个原因簇与执行层级</b></div>
+        <div class="logic-visual">
+          <div class="logic-title">执行依赖从高到低</div>
+          <div class="priority-stack">
+            <div class="priority-item"><strong>L0</strong><span>PUB-011 系统任务/接口异常</span></div>
+            <div class="priority-item"><strong>L0</strong><span>PUB-010 主数据或数据同步异常</span></div>
+            <div class="priority-item"><strong>L0</strong><span>PUB-009 单位、包装或数量约束不匹配</span></div>
+            <div class="priority-item"><strong>L1</strong><span>PUB-004 有库存但库位不可分配</span></div>
+            <div class="priority-item"><strong>L1</strong><span>PUB-005 波次或分配规则限制</span></div>
+            <div class="priority-item"><strong>L1</strong><span>PUB-006 专属库存或货主维度限制</span></div>
+            <div class="priority-item"><strong>L1</strong><span>PUB-007 批次、效期、属性不匹配</span></div>
+            <div class="priority-item"><strong>L1</strong><span>PUB-008 已被占用或并发锁定</span></div>
+            <div class="priority-item"><strong>L2</strong><span>PUB-002 已收货未上架</span></div>
+            <div class="priority-item"><strong>L2</strong><span>PUB-003 补货在途或待执行</span></div>
+            <div class="priority-item"><strong>L3</strong><span>PUB-001 真实可分配库存不足（最后判断）</span></div>
+          </div>
+          <div class="formula">有效解释量 = min（规则去重命中量，分摊前剩余缺口）</div>
+        </div>
+      </div>
+      <div class="copy">
+        <span class="tag orange">11个原因簇</span><span class="tag">唯一业务基线</span>
+        <h2>先排除系统和数据问题，再分析库存</h2>
+        <p class="lead">L0命中且影响数据可信度时停止后续库存推断；L1和L2允许同时命中；L3必须最后判断。</p>
+        <div class="block"><h3>L0：系统与数据阻断</h3><p>系统任务/接口异常、主数据同步异常、单位包装约束。分别面向研发运维、主数据接口、业务配置人员处理。</p></div>
+        <div class="block"><h3>L1：库存存在但不能分配</h3><p>分别检查库位、波次/分配规则、货主或专属范围、批次效期属性、占用或并发锁定，并展示对应证据。</p></div>
+        <div class="block"><h3>L2：作业处理中</h3><p>已收货未上架必须展示SKU/LPN；补货在途或待执行必须展示任务号、预计可用量和状态。</p></div>
+        <div class="block"><h3>L3：最终不足</h3><p>只有确认可用库存小于需求，且没有可用在途/待上架库存后，才能输出真实可分配库存不足。</p></div>
+        <div class="block"><h3>项目规则边界</h3><p>项目语义必须映射到这11个原因之一；无法映射时进入治理，不允许新增第12个线上原因。</p></div>
+        <div class="accept"><b>验收要点</b>规则日志必须保留PUB-001至PUB-011的命中/排除、判断证据、影响数量、建议动作和责任角色。</div>
+      </div>
+    </section>
+
+    <section class="story" id="entry-result">
+      <div class="visual">
+        <div class="visual-head"><span class="step">1</span><b>波次分配结果弹窗入口</b></div>
+        <div class="live"><iframe title="波次分配结果弹窗" src="../Demo/波次分配失败Agent结构化输出-demo.html?scene=result&amp;embed=1"></iframe></div>
+      </div>
+      <div class="copy">
+        <span class="tag">入口一</span><span class="tag green">分配失败后出现</span>
+        <h2>在结果弹窗直接发起分析</h2>
+        <p class="lead">用户刚看到订单分配失败时即可分析，不必先关闭弹窗再找入口。</p>
+        <div class="block"><h3>页面位置与按钮样式</h3><p>位于波次分配结果弹窗的失败订单操作区，放在“去分配异常查看”和“生成补货单”之间。按钮沿用WMS蓝色并增加轻度蓝紫渐变和悬停高光，用于与普通业务按钮区分。</p></div>
+        <div class="block"><h3>操作与反馈</h3><ol><li>系统检测到本次存在分配失败订单。</li><li>用户点击“AI 分析”。</li><li>系统进入【分配异常】页面，带入本次失败范围并从右侧直接打开分析结果。</li><li>结果未生成完成时，只显示简短等待提示，完成后自动替换。</li></ol></div>
+        <div class="block"><h3>边界</h3><p>点击按钮只发起分析，不生成补货单，不自动清除异常，也不自动重新分配。</p></div>
+        <div class="accept"><b>验收要点</b>产生失败订单时按钮可见；点击后无需经过分析步骤页或“下一步”，直接到结果侧栏。</div>
+      </div>
+    </section>
+
+    <section class="story" id="entry-page">
+      <div class="visual">
+        <div class="visual-head"><span class="step">2</span><b>分配异常页面入口</b></div>
+        <div class="live"><iframe title="分配异常页面入口" src="../Demo/波次分配失败Agent结构化输出-demo.html?scene=page&amp;embed=1"></iframe></div>
+      </div>
+      <div class="copy">
+        <span class="tag">入口二</span><span class="tag orange">先选择明细</span>
+        <h2>在异常列表批量选择后分析</h2>
+        <p class="lead">适合制单员日常集中处理分配异常，可同时选择不同订单，也可选择同一订单下多个SKU。</p>
+        <div class="block"><h3>页面位置</h3><p>位于【出库 → 分配异常】页面表格上方工具栏，紧邻“清除异常”。</p></div>
+        <div class="block"><h3>启用规则与按钮样式</h3><ul><li>未勾选异常明细：“AI 分析”禁用，显示系统统一灰色，不保留渐变和阴影。</li><li>勾选至少一条有权限的异常明细：按钮启用，显示蓝紫渐变和轻微阴影。</li><li>分析范围以勾选的明细ID为准，不以当前查询结果全量为准。</li></ul></div>
+        <div class="block"><h3>一单多SKU输入</h3><p>同一SO下勾选多个SKU时，提交多个SKU明细对象；后续结果按SO归组、按SKU分别判断。</p></div>
+        <div class="accept"><b>验收要点</b>按钮启禁用与勾选状态一致；四条明细被勾选时页面显示“已选4条”，分析结果不得漏掉其中任何SKU。</div>
+      </div>
+    </section>
+
+    <section class="story" id="result">
+      <div class="visual">
+        <div class="visual-head"><span class="step">3</span><b>分析结果侧栏</b></div>
+        <div class="live"><iframe title="AI分析结果" src="../Demo/波次分配失败Agent结构化输出-demo.html?scene=complete&amp;embed=1"></iframe></div>
+      </div>
+      <div class="copy">
+        <span class="tag green">直接展示</span><span class="tag">右侧侧栏</span>
+        <h2>先看汇总，再看每个SKU</h2>
+        <p class="lead">结果侧栏覆盖页面右侧，列表仍保留在背景中，关闭后回到原筛选和勾选状态。</p>
+        <div class="block"><h3>顶部汇总</h3><p>显示异常订单数、异常SKU数、未分配总量和暂无法判断的SKU数。订单数与SKU数必须分开，不能把4个SKU写成4个订单。</p></div>
+        <div class="block"><h3>单个SKU结果顺序</h3><ol><li>SO单号、SKU代码、SKU名称、该SKU未分配数量。</li><li>为什么没有分配成功。</li><li>判断依据。</li><li>建议怎么处理。</li><li>本SKU结果反馈。</li></ol></div>
+        <div class="block"><h3>一线文案</h3><p>页面不展示规则编号、规则版本、置信度、AgentOutput、Always/Never等技术词，只展示仓库人员可核对的业务信息。</p></div>
+        <div class="accept"><b>验收要点</b>当前样例应显示3个订单、4个异常SKU、96件未分配；任一SKU的原因影响数量不得超过该SKU未分配数量。</div>
+      </div>
+    </section>
+
+    <section class="story" id="multi-sku">
+      <div class="visual">
+        <div class="visual-head"><span class="step">4</span><b>同一订单多个SKU</b></div>
+        <div class="live"><iframe title="一单多SKU结果" src="../Demo/波次分配失败Agent结构化输出-demo.html?scene=complete&amp;embed=1"></iframe></div>
+      </div>
+      <div class="copy">
+        <span class="tag orange">重点场景</span><span class="tag">SO202608130018</span>
+        <h2>同一SO只建一组，组内逐个SKU分析</h2>
+        <p class="lead">SO202608130018包含“海盐苏打饼干”和“特级初榨橄榄油”两个异常SKU，原因不同，不能合并成一个订单结论。</p>
+        <div class="block"><h3>左侧分组</h3><p>订单头显示“2个SKU · 未分配60件”；下面分别显示两个SKU代码、名称和各自未分配数量。</p></div>
+        <div class="block"><h3>切换逻辑</h3><ul><li>点击海盐苏打饼干：展示“已收货未上架 + 真实可分配库存不足”。</li><li>点击特级初榨橄榄油：展示“已被占用或并发锁定”。</li><li>切换时右侧商品信息、原因、依据、建议和反馈一起切换。</li></ul></div>
+        <div class="block"><h3>禁止合并</h3><p>订单未分配60件只用于分组汇总，不能把两个SKU的原因、数量或建议合并展示，也不能将一个SKU的原因套用到另一个SKU。</p></div>
+        <div class="accept"><b>验收要点</b>同一SO在左侧仅出现一次订单头；组内出现2条SKU；两个SKU切换后显示不同原因且数量分别为48件、12件。</div>
+      </div>
+    </section>
+
+    <section class="story" id="feedback">
+      <div class="visual">
+        <div class="visual-head"><span class="step">5</span><b>结果准确性反馈</b></div>
+        <div class="live"><iframe title="结果反馈" src="../Demo/波次分配失败Agent结构化输出-demo.html?scene=feedback&amp;embed=1"></iframe></div>
+      </div>
+      <div class="copy">
+        <span class="tag green">二选一</span><span class="tag">按SKU记录</span>
+        <h2>有帮助 / 没帮助</h2>
+        <p class="lead">反馈位于当前SKU分析结果底部，用来判断本次原因和建议是否真正帮助制单员处理问题。</p>
+        <div class="block"><h3>交互逻辑</h3><ul><li>点击“有帮助”：立即保存并显示“已反馈”。</li><li>点击“没帮助”：展开原因输入框。</li><li>原因选填，最多200字；点击“提交反馈”后保存。</li><li>允许修改选择，最后一次提交为当前反馈，历史值保留用于审计。</li></ul></div>
+        <div class="block"><h3>多SKU隔离</h3><p>反馈绑定到任务和SKU明细。同一SO下某个SKU选择“有帮助”，切换到另一个SKU时不得显示为已反馈。</p></div>
+        <div class="accept"><b>验收要点</b>“没帮助”展开原因框；输入内容提交后仍可回显；切换SKU不串反馈；保存失败时保留选择和已填原因。</div>
+      </div>
+    </section>
+
+    <section class="story" id="exception">
+      <div class="visual">
+        <div class="visual-head"><span class="step">6</span><b>等待与异常状态</b></div>
+        <div class="live"><iframe title="简洁等待状态" src="../Demo/波次分配失败Agent结构化输出-demo.html?scene=pending&amp;embed=1"></iframe></div>
+      </div>
+      <div class="copy">
+        <span class="tag orange">不展示内部过程</span><span class="tag red">失败可恢复</span>
+        <h2>只告诉用户当前能做什么</h2>
+        <p class="lead">内部取数、校验、规则执行等过程不向一线用户展开，避免把系统实现细节变成操作负担。</p>
+        <div class="block"><h3>分析中</h3><p>仅显示“AI正在分析，完成后自动展示结果”，允许关闭侧栏；结果完成后自动替换，不需要手动刷新或点击下一步。</p></div>
+        <div class="block"><h3>暂时无法判断</h3><p>仍显示SO和SKU信息，同时说明“目前查到的信息”“还需要查询”和“建议怎么处理”，不把查询失败误写成无库存。</p></div>
+        <div class="block"><h3>结果失效</h3><p>订单、库存或任务数据发生变化时提示重新分析，旧结果可以查看，但处理建议入口禁用。</p></div>
+        <div class="accept"><b>验收要点</b>等待状态没有阶段进度条和技术术语；无法判断与结果失效均有明确恢复方式，且不影响原分配异常页面继续使用。</div>
+      </div>
+    </section>
+
+    <section class="rules">
+      <h2>本期统一交互原则</h2>
+      <div class="rules-grid">
+        <div class="rule"><b>结果必须落到SKU</b><p>订单是分组，SKU明细才是原因、数量、建议和反馈的最小对象。</p></div>
+        <div class="rule"><b>不代替用户执行</b><p>建议按钮只进入已有查询或处理页面，不自动修改库存、订单、任务和规则。</p></div>
+        <div class="rule"><b>信息不足就直说</b><p>关键数据缺失时显示暂时无法判断和恢复建议，不强行输出确定原因。</p></div>
+      </div>
+    </section>
+    <footer class="footer">图文评审版与同目录正式 Markdown PRD、相邻 Demo 共用同一需求口径。</footer>
+  </main>
+</body>
+</html>
